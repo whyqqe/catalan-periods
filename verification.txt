@@ -1,0 +1,14 @@
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6), x86_64-w64-windows-gnu
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (v4.33.1)
+Checked directly with lean -j4 and the local dependency search path. Exit code 0.
+Source SHA-256: CBFEC6A796FB681F099E8E3A0C9E866C0011BDD4CE6802A72A9DC7E0052A2133
+
+The main theorems require Realization and OrbitBound as arguments.
+
+'CatalanPeriods.catalan_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanPeriods.dilogI_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanPeriods.nonsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanPeriods.dense_of_nonsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanPeriods.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanPeriods.independent_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanPeriods.transcendental_catalan' depends on axioms: [propext, Classical.choice, Quot.sound]

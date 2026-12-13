@@ -1,0 +1,516 @@
+% Compile twice with pdflatex. No external bibliography or graphics are required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fancyhdr,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{132F42}
+\definecolor{deep}{HTML}{00635D}
+\hypersetup{pdftitle={Algebraic Independence of Catalan's Constant and Pi under the Period Orbit Bound},pdfauthor={Hanyong Wang},urlcolor=deep,citecolor=deep,linkcolor=deep}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Hanyong Wang}}
+\fancyhead[R]{\small\textcolor{ink}{Catalan's constant and the period orbit bound}}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.045}
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\K}{\mathbb Q(i)}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\mot}{\mathrm{mot}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\calB}{\mathcal B}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\im}{im}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{extinput}[theorem]{External input}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{deep}\sffamily\small PREPRINT\quad $\cdot$\quad 13 DECEMBER 2026\quad $\cdot$\quad VERSION 1}\\[14pt]
+{\color{ink}\LARGE\bfseries Algebraic Independence of Catalan's Constant\\[4pt]
+and Pi under the Period Orbit Bound\par}
+\vspace{12pt}
+{\large Hanyong Wang}
+\end{center}
+\begin{abstract}
+Assuming the period orbit bound of OpenAI and the realization comparisons
+specified below, we prove that Catalan's constant $G$ and $\pi$ are algebraically
+independent over $\qb$. The fourth-power map splits the Kummer quotient of
+the Dupont--Fres\'an dilogarithm motive at $i$. The resulting two-dimensional
+subobject has periods $1$, $\Li_2(i)$ and $(2\pi i)^2$. Positivity of $G$
+obstructs a rational Hodge splitting. A finite-coefficient argument detects
+the resulting class in dyadic cohomology, giving a Zariski-dense affine
+group. We give an explicit smooth affine presentation and isolate the
+external inputs in a companion Lean 4 development.
+\end{abstract}
+\noindent\textbf{Keywords.} Catalan's constant, dilogarithm, mixed Tate motives, period relations.\\
+\textbf{2020 Mathematics Subject Classification.} 11J81, 11G55, 14C15.
+
+\section{Statement and scope}
+Write $K=\K\subset\C$, with $\operatorname{Im}(i)>0$, and put
+\[
+ G=\sum_{m=0}^{\infty}\frac{(-1)^m}{(2m+1)^2},\qquad
+ T=2\pi i,\qquad D_0=T^2,\qquad L=\Li_2(i).
+\]
+We fix the branch of the logarithm with $\log i=T/4$. We use the
+cohomological convention $\Q(-1)=H^1(\Gm)$, of weight two.
+
+\begin{theorem}\label{thm:main}
+Assume the period orbit bound \cite[Theorem 7.3]{orbit} in the form of
+Input~\ref{in:orbit}, together with the realization and finite-coefficient
+comparisons of \cite[Section 3 and Appendix A]{odd}. Then
+\[
+                 \trdeg_{\qb}\qb(G,\pi)=2.
+\]
+In particular $G$ is transcendental over $\qb(\pi)$.
+\end{theorem}
+
+The absolute convergence of the dilogarithm series gives
+\begin{equation}\label{eq:Li}
+ L=\frac14\sum_{m\ge1}\frac{(-1)^m}{m^2}+iG
+   =-\frac{\pi^2}{48}+iG=\frac{D_0}{192}+iG.
+\end{equation}
+Here the even terms in $\zeta(2)$ sum to $\zeta(2)/4$, so the alternating
+sum in \eqref{eq:Li} equals $-\zeta(2)/2$. Thus $\qb(L,D_0)=\qb(G,\pi^2)$.
+
+\paragraph{Relation to earlier work.}
+Eskandari, Murty and Nemoto \cite[Section 6]{emn} construct a Catalan
+motive by a different geometric model and compute its periods. In particular
+the use of a two-dimensional extension to study this constant has a precedent.
+The earlier claim of irrationality in \cite{irr} is not used here.
+Our argument applies the orbit bound directly to a subobject of the
+dilogarithm at a fourth root of unity. The proof of algebraic independence
+of ordinary odd zeta values in \cite{odd} supplies two useful methods,
+the suspension of a relative pair and detection of extensions at $2$.
+Its independence conclusion by itself does not cover this Dirichlet
+beta value. The present note makes no claim of priority.
+
+\begin{extinput}[Period orbit bound]\label{in:orbit}
+Let $V$ be a compatibly presented system at a number field point,
+$c_V$ its Betti-to-de Rham comparison, and $H_V$ the Zariski closure
+of the dyadic Galois image. In the Betti marking $H_V^\circ$ descends to
+a rational group. If a polynomial with coefficients in $\qb$ vanishes
+at $c_V^{-1}$, it vanishes throughout $H_V^\circ(\C)c_V^{-1}$. In particular,
+\begin{equation}\label{eq:bound}
+   \trdeg_{\qb}\qb(c_V)\ \geq\ \dim H_V^\circ .
+\end{equation}
+\end{extinput}
+
+We take this statement from \cite[Theorem 7.3]{orbit} as a hypothesis.
+We use a rational Betti basis and an algebraic de Rham basis. The inverse
+comparison is the matrix of periods and generates the same field by
+matrix inversion. Compatibility in \cite[Section 8.1]{orbit} requires
+simultaneous presentations in rational mixed Hodge structures, filtered
+algebraic de Rham spaces and arithmetic dyadic representations.
+The starting objects include Tate objects and cohomology of smooth
+quasi-projective varieties or pairs with a smooth divisor. Finite sums,
+tensor products and compatible subquotients are permitted.
+We will check this condition rather than assume it for an arbitrary
+relative pair.
+
+\section{A two-dimensional part of the dilogarithm}
+Let
+\[
+ A=\{ixy=1\}\subset\A^2_K,\quad X=\A^2_K\setminus A,\quad
+ B=\{x(1-x)y(1-y)=0\},\quad D=B\cap X .
+\]
+We use the fiber at $z=i$ of the relative cohomology motive of
+Dupont and Fres\'an \cite[Definition 3.1 and Theorem 3.3]{df}.
+We write $M$ for this object of $\MT(K)$ and identify its realizations
+with $H^2(X,D)$. The residue sequence reads
+\begin{equation}\label{eq:res}
+0\longrightarrow\Q(0)\longrightarrow M
+ \xrightarrow{q}\mathcal K_i(-1)\longrightarrow0,\qquad
+\mathcal K_i=H^1(\Gm,\{1,-i\}).
+\end{equation}
+Indeed, in the residue triangle of \cite[(3.2)]{df}, the ambient pair
+$(\A^2,B)$ is the product of two copies of $(\A^1,\{0,1\})$, each with
+sole relative cohomology $\Q(0)$ in degree one. On $A$ the coordinate
+$x$ identifies $A$ with $\Gm$, with $y=-i/x$. The intersections with
+$B$ have $x=1,-i$. These descriptions also give \eqref{eq:res} directly
+over $K$.
+
+\begin{lemma}\label{lem:split}
+There is a geometrically defined subobject $E\subset M$ fitting into
+\begin{equation}\label{eq:E}
+0\longrightarrow\Q(0)\longrightarrow E
+          \longrightarrow\Q(-2)\longrightarrow0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The forgetful morphism $p\colon\mathcal K_i\to H^1(\Gm)$ has kernel
+$\Q(0)$. Consider the morphism of pairs
+\[
+ h\colon(\Gm,\{1,-i\})\longrightarrow(\Gm,\{1\}),\qquad t\longmapsto t^4.
+\]
+The relative group for the target identifies with $H^1(\Gm)$ by the
+long exact sequence. In this identification $ph^*$ is multiplication
+by four, as seen on $dt/t$ or the winding number. The same equality
+holds on the Tate motive. Thus $s=h^*/4$ splits $p$ over $\Q$.
+Set $E=q^{-1}(\im s(-1))$. All the morphisms used are defined over $K$.
+\end{proof}
+
+\begin{proposition}\label{prop:period}
+In appropriate bases the period matrix and the highest Hodge step of $E$
+are
+\begin{equation}\label{eq:matrix}
+ P_E=c_E^{-1}=\begin{pmatrix}1&L\\0&D_0\end{pmatrix},
+ \qquad F^2E_{\C}=\C(L,D_0)^{\mathsf t}
+ \quad\text{in Betti coordinates}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use \cite[(1.2), Propositions 3.5 and 3.8, Theorem 3.9]{df},
+with continuation from $(0,1)$ through the upper half-plane. Write
+$b_0,b_1,b_2$ for the rational Betti basis and $d_0,d_1,d_2$ for the
+algebraic de Rham basis. Then
+\[
+ P_M=
+ \begin{pmatrix}
+ 1&\Li_1(i)&L\\
+ 0&T&T\log i\\
+ 0&0&T^2
+ \end{pmatrix},
+ \qquad F^2M_{\dR}=K d_2 .
+\]
+The first basis vector on each side spans the weight-zero part.
+The image of $s(-1)$ has type $(2,2)$, so its complexification must
+be the one-dimensional $F^2$ of the quotient. Modulo $b_0$, the last
+column is $D_0(b_2+b_1/4)$. Consequently $b_0,b_2+b_1/4$ form a
+rational basis of $E_B$, and $d_0,d_2$ form a basis of $E_{\dR}$.
+Restriction gives \eqref{eq:matrix}. The geometric section in
+Lemma~\ref{lem:split} ensures that this choice also specifies an arithmetic
+subobject.
+\end{proof}
+
+The period $L$ can be seen without choosing a complete basis of cycles.
+The form for $d_2$ is $i\,dx\wedge dy/(1-ixy)$. The oriented unit square
+misses $A$ and its boundary lies on $D$. Hence
+\[
+ \int_{[0,1]^2}\frac{i\,dx\,dy}{1-ixy}
+ =\sum_{m\ge0}i^{m+1}\int_0^1x^m\,dx\int_0^1y^m\,dy=L.
+\]
+The sum of the integrals of the absolute values is $\zeta(2)$, justifying
+integration of the series, which represents the integrand almost everywhere.
+In particular the unwanted period $\Li_1(i)$ is absent from $P_E$.
+
+\section{A smooth affine presentation}
+The divisor $D$ has crossings. We use the suspension argument of
+\cite[Section 3, Suspending the boundary divisors]{odd}, grouping
+parallel sides so that two equations suffice.
+\begin{lemma}\label{lem:susp}
+There is a smooth affine fourfold $Z$ over $K$ and an idempotent
+$\epsilon$ formed from pullbacks by algebraic maps such that
+\[
+ \epsilon H^4(Z)\simeq H^2(X,D)(-2)
+\]
+compatibly in all three realizations.
+\end{lemma}
+\begin{proof}
+Set $f_1=x(1-x)$, $f_2=y(1-y)$ and $D_j=\{f_j=0\}\cap X$. Each
+$D_j$ is smooth, though disconnected. At common zeros the differentials
+$(1-2x)dx$ and $(1-2y)dy$ are independent. Put
+\[
+ Z=\{u_1v_1=f_1,\ u_2v_2=f_2\}\subset X\times\A^4,\qquad
+ \rho\colon Z\longrightarrow X.
+\]
+When $(u_j,v_j)\ne(0,0)$ there is a nonzero partial derivative in the
+$j$-th pair of variables that occurs in no other row of the Jacobian.
+The remaining rows are independent by the differential criterion just
+noted. Thus $Z$ is smooth of dimension four and is affine since $X$ is.
+
+Let $r_j$ replace $(u_j,v_j)$ by $(1,f_j)$, fixing the remaining
+coordinates. These retractions commute. Put $\epsilon=(1-r_1^*)(1-r_2^*)$,
+$Z_D=\rho^{-1}D$ and $U=Z\cap\{u_1u_2\ne0\}$. Both arrows
+\begin{equation}\label{eq:susp}
+ \epsilon H^*(Z)\ \longleftarrow\ \epsilon H^*(Z,Z_D)
+ \ \longrightarrow\ \epsilon H^*(U,U\cap Z_D)
+\end{equation}
+are isomorphisms, as we now verify on Betti cohomology.
+
+Over $D_j$ we have $u_jv_j=0$. Contract both coordinates to zero
+and then move along the $u_j$-axis to $(1,0)$. This gives a homotopy
+to $r_j$ on $\rho^{-1}D_j$ and on the intersection of the two closed
+sets. Thus $\epsilon$ kills their cohomology. Mayer--Vietoris for this
+closed algebraic cover gives $\epsilon H^*(Z_D)=0$ since taking the
+image of a commuting idempotent is exact. The relative sequence proves
+the left isomorphism.
+
+For the right arrow, compare the derived direct images of the two
+relative cochain complexes over $X$. The pairs agree away from $D$.
+At a point of $D$ use the vanishing $f_j$ as part of a coordinate system
+on a small polydisc, with all other $f_j$ nonvanishing there. For the
+vanishing indices deform
+\[
+       (u_j,v_j,f_j)\longmapsto(a u_j,a v_j,a^2 f_j)
+             \qquad (1\ge a\ge0).
+\]
+For the other indices keep $u_j$ fixed and set $v_j=f_j/u_j$ at the
+new base point. This preserves the pair and ends in $Z_D$. On $U$
+perform the same base contraction keeping every $u_j$ fixed. Both
+relative direct images therefore have zero stalk cohomology along $D$,
+which proves the right isomorphism.
+
+Finally $(U,U\cap Z_D)=(X,D)\times\Gm^2$ in coordinates $u_1,u_2$.
+On each torus factor $1-r_j^*$ kills degree zero and preserves degree
+one. K\"unneth gives the assertion in degree four. The homotopies
+only test Betti isomorphisms. The arrows in \eqref{eq:susp}, the
+retractions and exterior products are functorial for comparisons,
+so they yield the other asserted isomorphisms.
+\end{proof}
+
+Thus $M$ is presented inside $H^4(Z)(2)$. The residue in
+\eqref{eq:res}, the morphisms of pairs and the section in
+Lemma~\ref{lem:split} commute with each realization. More explicitly,
+$E$ is the kernel of $(1-s(-1)p(-1))q$. This gives a rational Hodge
+substructure, an algebraic de Rham subspace and an arithmetic dyadic
+subrepresentation corresponding under comparison. At a number field
+point horizontality imposes no additional condition.
+
+\section{Detection of the extension at two}
+\begin{lemma}\label{lem:hod}
+The extension \eqref{eq:E} is nonsplit in rational mixed Hodge structures
+and hence in $\MT(K)$.
+\end{lemma}
+\begin{proof}
+A rational Hodge section would give a rational line whose
+complexification was $F^2$ in \eqref{eq:matrix}. This would imply
+$L=qD_0$ for some $q\in\Q$. But
+\[
+ G=\sum_{j\ge0}\left(\frac1{(4j+1)^2}-\frac1{(4j+3)^2}\right)>0,
+ \qquad \operatorname{Im}(L/D_0)=-G/(4\pi^2)\ne0 .
+\]
+A motivic section would induce a Hodge section under realization.
+\end{proof}
+
+Twist by $(2)$. By the description of extensions of Tate objects
+\cite[Sections 1.1 and 1.6]{dg} we obtain a nonzero class
+\begin{equation}\label{eq:mot}
+ \xi\in\Ext^1_{\MT(K)}(\Q(0),\Q(2))
+     =H^1_{\mot}(K,\Q(2))=B_2\otimes_{\Z}\Q,\quad
+ B_2=H^1_{\mot}(K,\Z(2)).
+\end{equation}
+We specialize the finite-coefficient argument of \cite[Section 4]{odd}
+to weight two over $K$. This avoids any assumption that $E$ belongs
+to the subcategory generated by ordinary multiple zeta values.
+
+\begin{lemma}\label{lem:fg}
+The group $B_2$ is finitely generated.
+\end{lemma}
+\begin{proof}
+In the strongly convergent spectral sequence \cite[Theorem 13.6]{fs}
+\[
+ E_2^{p,q}=H^{p-q}_{\mot}(K,\Z(-q))\Longrightarrow K_{-p-q}(K)
+\]
+the group $B_2$ occurs at $(-1,-2)$. For $r\ge2$ the outgoing
+differential of bidegree $(r,1-r)$ has target with positive first
+index, which vanishes by the dimension bound for higher Chow groups
+of a field. The incoming source has indices $(-1-r,r-3)$. For $r=2,3$
+it is zero by $\Z(1)\simeq\Gm[-1]$ and $\Z(0)=\Z$ in negative degrees.
+Thereafter it has negative weight. Thus $B_2$ is a subquotient of
+$K_3(K)$. Quillen's finite generation theorem gives finite generation
+of $K_3(\mathcal O_K)$, and localization gives a surjection to $K_3(K)$
+because $K_2$ of a finite field is zero. See also \cite[proof of
+Theorem 4.5]{levine}.
+\end{proof}
+
+\begin{proposition}\label{prop:dyadic}
+The dyadic representation $E_2$ attached to $E$ is nonsplit.
+\end{proposition}
+\begin{proof}
+Choose $c\in B_2$ whose rational image is a nonzero integral multiple of
+$\xi$. For every $a\ge1$ the coefficient sequence and the
+Beilinson--Lichtenbaum comparison in degree one and twist two give
+\begin{equation}\label{eq:reduction}
+ B_2/2^a B_2\ \lhook\joinrel\longrightarrow\
+ H^1_{\mot}(K,\Z/2^a(2))\ \xrightarrow{\ \sim\ }\
+ H^1(K,\Z/2^a(2)).
+\end{equation}
+The last group is continuous Galois cohomology. For this finite
+comparison and compatibility with the rational realization see
+\cite[Section 4 and Appendix A]{odd}. Specifically, the realization
+of $c$ has an integral cocycle $z$ with values in $\Z_2(2)$ whose
+reductions represent the images in \eqref{eq:reduction}. At each level
+take a lift of $1$ in the extension with quotient $\Z/2^a$. These lifts
+can be chosen compatibly because reduction on the kernels is surjective.
+Their Galois differences give the required cocycle.
+
+If the rational image were zero, $z(\sigma)=\sigma v-v$ for some
+$v\in\Q_2(2)$. Choose a single $k\ge0$ with $2^kv\in\Z_2(2)$.
+Then the reduction of $2^kz$ is a coboundary for every $a$, so
+$2^kc\in\bigcap_{a\ge1}2^a B_2$ by \eqref{eq:reduction}. This intersection
+has zero image in the free quotient of $B_2$ by Lemma~\ref{lem:fg}.
+That contradicts the nonzero rational image of $c$. Untwisting
+preserves nonsplitting.
+\end{proof}
+
+\section{The affine image and the period orbit}
+Let $\Gamma=\Gal(\overline K/K)$ and let $\chi_2$ be the dyadic
+cyclotomic character. In a basis adapted to \eqref{eq:E} write
+\[
+ \rho(g)=\begin{pmatrix}1&u(g)\\0&t(g)\end{pmatrix},
+ \qquad t(g)=\chi_2(g)^{-2}.
+\]
+The functions satisfy $u(gh)=u(h)+u(g)t(h)$. Splitting is equivalent
+to the existence of $v\in\Q_2$ such that $u(g)=v(t(g)-1)$ for every
+$g$, since this is the condition that $(v,1)^{\mathsf t}$ span an
+invariant complement. The range of $t$ is infinite because the
+cyclotomic image has finite index in $\Z_2^\times$.
+
+\begin{lemma}\label{lem:dense}
+The image of $\rho$ is Zariski dense in the connected group
+$\calB=\left\{\left(\begin{smallmatrix}1&u\\0&t\end{smallmatrix}\right)
+\mid t\ne0\right\}$.
+\end{lemma}
+\begin{proof}
+Suppose $u$ vanishes on $\ker t$. Then $u(gx)=u(xg)$ for every $g,x$
+by applying the group law to $gx(xg)^{-1}\in\ker t$. Choose $g$
+with $t(g)\ne1$. Commutativity of the corresponding matrices implies
+\[
+ u(x)(t(g)-1)=u(g)(t(x)-1).
+\]
+Thus $v=u(g)/(t(g)-1)$ gives a splitting, contradicting
+Proposition~\ref{prop:dyadic}. There is therefore some $h$ with
+$t(h)=1$ and $u(h)\ne0$.
+
+For each $y\in\Gamma$ the matrices $\rho(yh^n)$, $n\ge0$, have
+coordinates $(u(y)+nu(h),t(y))$. A polynomial over $\Q_2$ vanishing
+on the image vanishes at infinitely many points on each such line,
+so it vanishes identically on each line. There are infinitely many
+distinct second coordinates. Applying the same argument to the
+coefficients proves that the polynomial is zero. This proves density
+in $\calB$, which as a variety is $\A^1\times\Gm$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The basis of Proposition~\ref{prop:period} is adapted to the same
+subobject and quotient. A change of adapted dyadic basis normalizes
+$\calB$, so the group in the Betti marking is the full rational group
+$\calB$. By Lemma~\ref{lem:susp} and the compatibility following it,
+Input~\ref{in:orbit} applies. Any $P\in\qb[X,Y]$ vanishing at $(L,D_0)$
+vanishes at the last column of every matrix
+\[
+ \begin{pmatrix}1&u\\0&t\end{pmatrix}
+ \begin{pmatrix}1&L\\0&D_0\end{pmatrix}
+ =\begin{pmatrix}1&L+uD_0\\0&tD_0\end{pmatrix},
+ \qquad u\in\C,\quad t\in\C^\times.
+\]
+Since $D_0\ne0$, these columns exhaust $\C\times\C^\times$. Hence
+$P=0$. Equivalently, \eqref{eq:bound} gives the same result since
+$\dim\calB=2$. By \eqref{eq:Li} we obtain
+\[
+ 2=\trdeg_{\qb}\qb(L,D_0)=\trdeg_{\qb}\qb(G,\pi^2)
+  =\trdeg_{\qb}\qb(G,\pi).
+\]
+The last equality uses that adjoining $\pi$ to $\qb(G,\pi^2)$ is
+algebraic.
+\end{proof}
+
+\section{Boundary of the Lean formalization}\label{sec:lean}
+The companion file \texttt{CatalanPeriods.lean} proves the conditional
+implication using Lean 4.33.1 and Mathlib. It evaluates the defining
+series, proves positivity and the impossibility of a rational slope,
+and proves the arithmetic and polynomial arguments below. The geometric
+construction, the comparison theorems, and Input~\ref{in:orbit} are
+mathematical inputs external to the code. We explain precisely how they
+enter, since a check of the logical axioms of a conditional theorem
+does not certify its premises.
+
+\paragraph{Arithmetic data.}
+The structure \texttt{Action} records the two matrix coordinates and
+their multiplication laws. For this application choose an integral
+class $c$ as in Proposition~\ref{prop:dyadic}. Work in a basis of the
+extension represented by $c$ after untwisting, with
+$t=\chi_2^{-2}$ and $u=t z$, writing $z$ in a basis of $\Z_2(2)$.
+The rational representation is isomorphic to $E_2$ by a change of
+adapted basis because we scaled a rational extension class by a nonzero
+integer. This is sufficient for the density test. The complex period
+matrix remains in the original Betti basis.
+
+The data \texttt{Realization} include a free coordinate $m\in\Z$ of
+$c$, chosen so that $m=0$ implies that $c$ is torsion. Such a coordinate
+exists by projecting the free quotient onto a factor on which the class
+is nonzero, or taking the zero functional if $c$ is torsion. Torsion
+would force a rational Hodge section and $L=qD_0$. The other inputs
+are the infinite diagonal image and the following finite test, for
+$k,a\ge0$ and $|v|_2\le1$:
+\[
+ \left(\forall g,\ \big|2^k u(g)-v(t(g)-1)\big|_2\le 2^{-a}\right)
+ \ \Longrightarrow\ 2^a\mid 2^k m .
+\]
+Indeed, dividing by the unit $t(g)$ makes the left side the vanishing
+of $2^kz$ modulo coboundaries at level $a$, since $v(1-t(g)^{-1})$
+is the coboundary of $-v$. Apply \eqref{eq:reduction} and project onto
+the chosen coordinate. At $a=0$ the conclusion is automatic.
+Lean clears a single dyadic denominator, uses the divisibility test
+at arbitrary depth, obtains a nonzero translation and proves the
+polynomial density statement in Lemma~\ref{lem:dense}.
+
+\paragraph{Period input and conclusion.}
+The proposition \texttt{OrbitBound} assumes precisely the last-column
+consequence of Input~\ref{in:orbit} for this system if its dyadic
+action is dense. Its antecedent is proved from the preceding data.
+Lean then proves independence of $(L,D_0)$ by polynomial extensionality.
+For the final transfer it uses that $L,D_0$ belong to the algebra over
+the algebraic numbers generated by $G,\pi$. Two independent elements
+in that algebra force the two generators to be independent. The code
+also descends to the real numbers over $\Q$. No existence theorem for
+the supplied geometric data is claimed inside Lean.
+
+\paragraph{Reproducibility and disclosure.}
+The \href{https://github.com/whyqqe/catalan-periods}{companion repository}
+contains the source and pinned build files. The published scope of
+the OpenAI formalizations \cite{scope} excludes the general period
+orbit theorem from its Comparator statements. This conditional preprint
+has not undergone independent review. OpenAI's Codex was used for
+literature searches, mathematical derivations, drafting, and the Lean
+implementation.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{df} C. Dupont and J. Fres\'an,
+\href{https://arxiv.org/abs/2305.00789}{A construction of the polylogarithm motive},
+arXiv:2305.00789v2, 2025.
+\bibitem{dg} P. Deligne and A. B. Goncharov,
+\href{https://arxiv.org/abs/math/0302267}{Groupes fondamentaux motiviques de Tate mixte},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{38} (2005), 1--56.
+\bibitem{emn} P. Eskandari, K. Murty and Y. Nemoto,
+\href{https://arxiv.org/abs/2510.20648}{Mixed motives and linear forms in the Catalan constant},
+arXiv:2510.20648.
+\bibitem{fs} E. M. Friedlander and A. Suslin,
+\href{https://www.numdam.org/article/ASENS_2002_4_35_6_773_0.pdf}{The spectral sequence relating algebraic $K$-theory to motivic cohomology},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{35} (2002), 773--875.
+\bibitem{levine} M. Levine,
+\href{https://doi.org/10.24033/asens.1585}{The indecomposable $K_3$ of fields},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{22} (1989), 255--344.
+\bibitem{irr} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf}{Catalan's constant is irrational},
+preprint, 24 September 2026.
+\bibitem{orbit} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{Monodromy and algebraic relations among periods},
+preprint, 11 December 2026. Theorem 7.3 and Section 8.1.
+\bibitem{odd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{Algebraic independence of odd zeta values},
+preprint, 11 December 2026. Sections 3--4 and Appendix A.
+\bibitem{scope} OpenAI,
+\href{https://github.com/openai/math/blob/main/lean/docs/382.md}{Arithmetic tensor geometry, periods and transcendence},
+formalization scope, accessed 13 December 2026.
+\end{thebibliography}
+\end{document}
